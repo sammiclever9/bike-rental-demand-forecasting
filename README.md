@@ -1,2 +1,77 @@
-# bike-rental-demand-forecasting
-Hourly bike-rental demand forecasting with Python, time-based validation, and a Power BI dashboard.
+# Bike-Rental Demand Forecasting
+
+Rolling one-hour forecasts of system-wide bike rentals using
+Python, historical rental counts, and calendar features.
+
+A Power BI dashboard is planned.
+
+## Held-out test results
+
+| Method | Hours | MAE | RMSE | Bias |
+|---|---:|---:|---:|---:|
+| Previous-week baseline | 4,306 | 62.61 | 106.49 | 6.34 |
+| Selected regression, clipped | 4,306 | 40.42 | 61.35 | -1.78 |
+
+The selected model reduced test MAE by approximately 35%
+relative to the previous-week baseline.
+
+Metrics are in rentals per hour. Bias is prediction minus actual.
+Displayed values are rounded; CSV exports retain full precision.
+
+## Forecast design
+
+- Training: 2011.
+- Validation: January–June 2012.
+- Test: July–December 2012.
+- Predictors: rental counts 1, 24, and 168 hours earlier,
+  hour-of-week category, and month.
+- Negative regression forecasts are clipped to zero.
+- Model selection used validation results, before test evaluation.
+
+Forecasting assumes the preceding hour's count is immediately
+available. Earlier completed test-hour counts can inform later
+one-hour predictions.
+
+Evaluation covers 4,306 of 4,376 observed test hours.
+Missing targets and required lag values are not replaced with zero.
+
+See [forecast design and limitations](metadata/forecast-design.md).
+
+## Reproduce locally on Windows
+
+The local analysis was run with Python 3.13.14.
+
+1. Download and extract this repository.
+2. Download the UCI dataset described in
+   [dataset provenance](metadata/data-source.md).
+3. Place hour.csv in data/raw/.
+4. Open a PowerShell terminal in the project root.
+5. Run the following commands:
+
+```powershell
+# Create an isolated environment.
+py -3.13 -m venv .venv
+
+# Install the recorded dependencies.
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Run the complete analysis.
+.\.venv\Scripts\python.exe scripts\analysis.py
+```
+
+The script regenerates:
+
+- results/validation_model_comparison.csv
+- results/test_model_comparison.csv
+- results/test_hourly_predictions.csv
+
+Successful execution ends with:
+
+```text
+Results saved. Test metrics and hourly forecasts verified.
+```
+
+The script reruns the fixed model comparisons and final evaluation.
+It does not use test results to select or tune the model.
+
+Small floating-point differences may occur across environments.
