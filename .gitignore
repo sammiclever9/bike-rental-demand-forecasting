@@ -10,3 +10,6 @@ data/raw/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local copies used for reproduction checks.
+.verification/
