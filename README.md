@@ -50,7 +50,9 @@ The local analysis was run with Python 3.13.14.
 
 ```powershell
 # Create an isolated environment.
-py -3.13 -m venv .venv
+# Confirm Python 3.13 before creating the environment.
+python --version
+python -m venv .venv
 
 # Install the recorded dependencies.
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -75,3 +77,11 @@ The script reruns the fixed model comparisons and final evaluation.
 It does not use test results to select or tune the model.
 
 Small floating-point differences may occur across environments.
+
+## Reproduction validation
+
+A fresh-download test reproduced all eight validation comparison
+rows, both held-out test comparison rows, and all 4,306 test-hour
+predictions.
+
+See the [fresh-download validation record](metadata/fresh-download-validation.md).
