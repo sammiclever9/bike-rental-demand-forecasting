@@ -3,7 +3,26 @@
 Rolling one-hour forecasts of system-wide bike rentals using
 Python, historical rental counts, and calendar features.
 
-A Power BI dashboard is planned.
+## Power BI dashboard
+
+### Held-out test performance
+
+![Held-out test dashboard with forecast accuracy cards, actual-versus-predicted rentals, and errors by hour](figures/test-forecast-performance.png)
+
+*July–December 2012. The selected regression achieved MAE 40.42
+versus 62.61 for the previous-week baseline, a 35.4% reduction
+across 4,306 eligible test hours. Forecasts are rolling one-hour
+predictions. The model choice was fixed before test evaluation.*
+
+### Validation — model selection
+
+![Validation dashboard comparing eight forecasting methods on a common evaluation sample](figures/validation-model-selection.png)
+
+*January–June 2012. Eight methods were compared on 4,328 common
+validation hours. The weekday-hour regression had the lowest
+validation MAE, 35.07, and was selected before held-out test
+evaluation. The selected pipeline was subsequently refitted on
+eligible training and validation hours.*
 
 ## Held-out test results
 
