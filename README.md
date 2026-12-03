@@ -67,9 +67,6 @@ Changing dashboard filters does not retrain the model.
 CSV reconnection and refresh were tested locally.
 Both validation and held-out test page checks passed.
 
-The validation page presents model-selection results.
-The held-out test page presents final forecast performance.
-
 ### Held-out test performance
 
 ![Held-out test dashboard with forecast accuracy cards, actual-versus-predicted rentals, and errors by hour](figures/test-forecast-performance.png)
