@@ -5,6 +5,14 @@ Python, historical rental counts, and calendar features.
 
 ## Power BI dashboard
 
+[Download the editable Power BI report](bike-rental-demand-dashboard.pbix)
+
+Open the downloaded file in Power BI Desktop. Reconnect its
+three CSV sources to the files in your local results folder.
+
+The validation page presents model-selection results.
+The held-out test page presents final forecast performance.
+
 ### Held-out test performance
 
 ![Held-out test dashboard with forecast accuracy cards, actual-versus-predicted rentals, and errors by hour](figures/test-forecast-performance.png)
