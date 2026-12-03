@@ -7,8 +7,65 @@ Python, historical rental counts, and calendar features.
 
 [Download the editable Power BI report](bike-rental-demand-dashboard.pbix)
 
-Open the downloaded file in Power BI Desktop. Reconnect its
-three CSV sources to the files in your local results folder.
+### Reconnect and refresh the Power BI report
+
+1. Download and extract the repository ZIP.
+2. Open bike-rental-demand-dashboard.pbix in Power BI Desktop.
+3. Select File → Options and settings → Data source settings.
+4. Under Data sources in current file, select each CSV source.
+5. Click Change Source → Browse and select the matching file
+   from the extracted repository's results folder.
+
+| Query | CSV file |
+|---|---|
+| validation_model_comparison | results/validation_model_comparison.csv |
+| test_model_comparison | results/test_model_comparison.csv |
+| test_hourly_predictions | results/test_hourly_predictions.csv |
+
+Keep all three queries separate.
+
+If Change Source is unavailable, select Home → Transform data,
+choose the query, and use the gear beside its Source step
+to update the path. Select Close & Apply afterward.
+
+After updating all sources, close source settings, apply pending
+changes if prompted, and select Home → Refresh.
+
+### Verify validation results
+
+On Validation — model selection, confirm:
+
+- Eight methods.
+- 4,328 validation hours per method.
+- Selected-model MAE of 35.07.
+
+These summaries describe model selection during January–June
+2012 and remain unaffected by the test-date slicer.
+
+### Verify held-out test results
+
+On Test — forecast performance, select July–December 2012:
+
+- Model MAE: 40.42.
+- Previous-week baseline MAE: 62.61.
+- MAE reduction: 35.4%.
+- Evaluated test hours: 4,306.
+
+For July 1–7, 2012, confirm:
+
+- Model MAE: 42.24.
+- Previous-week baseline MAE: 66.89.
+- MAE reduction: 36.9%.
+- Evaluated test hours: 168.
+
+Reset the slicer to the full test period and save the report.
+
+Refresh reloads the exported estimates and forecasts.
+To regenerate them, run scripts/analysis.py before refreshing.
+Changing dashboard filters does not retrain the model.
+
+CSV reconnection and refresh were tested locally.
+Both validation and held-out test page checks passed.
 
 The validation page presents model-selection results.
 The held-out test page presents final forecast performance.
