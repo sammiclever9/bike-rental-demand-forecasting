@@ -167,3 +167,10 @@ predictions.
 
 
 See the [fresh-download validation record](metadata/fresh-download-validation.md).
+
+The [Python environment record](metadata/python-environment.txt)
+documents the Python version, operating system, and installed
+packages used for the successful local reproduction test.
+
+Validation model comparisons and held-out test results were
+verified separately.
