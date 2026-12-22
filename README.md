@@ -33,25 +33,25 @@ changes if prompted, and select Home → Refresh.
 
 ### Verify validation results
 
-On Validation — model selection, confirm:
+On Validation - model selection, confirm:
 
 - Eight methods.
 - 4,328 validation hours per method.
 - Selected-model MAE of 35.07.
 
-These summaries describe model selection during January–June
+These summaries describe model selection during January-June
 2012 and remain unaffected by the test-date slicer.
 
 ### Verify held-out test results
 
-On Test — forecast performance, select July–December 2012:
+On Test - forecast performance, select July-December 2012:
 
 - Model MAE: 40.42.
 - Previous-week baseline MAE: 62.61.
 - MAE reduction: 35.4%.
 - Evaluated test hours: 4,306.
 
-For July 1–7, 2012, confirm:
+For July 1-7, 2012, confirm:
 
 - Model MAE: 42.24.
 - Previous-week baseline MAE: 66.89.
@@ -71,16 +71,16 @@ Both validation and held-out test page checks passed.
 
 ![Held-out test dashboard with forecast accuracy cards, actual-versus-predicted rentals, and errors by hour](figures/test-forecast-performance.png)
 
-*July–December 2012. The selected regression achieved MAE 40.42
+*July-December 2012. The selected regression achieved MAE 40.42
 versus 62.61 for the previous-week baseline, a 35.4% reduction
 across 4,306 eligible test hours. Forecasts are rolling one-hour
 predictions. The model choice was fixed before test evaluation.*
 
-### Validation — model selection
+### Validation - model selection
 
 ![Validation dashboard comparing eight forecasting methods on a common evaluation sample](figures/validation-model-selection.png)
 
-*January–June 2012. Eight methods were compared on 4,328 common
+*January-June 2012. Eight methods were compared on 4,328 common
 validation hours. The weekday-hour regression had the lowest
 validation MAE, 35.07, and was selected before held-out test
 evaluation. The selected pipeline was subsequently refitted on
@@ -102,8 +102,8 @@ Displayed values are rounded; CSV exports retain full precision.
 ## Forecast design
 
 - Training: 2011.
-- Validation: January–June 2012.
-- Test: July–December 2012.
+- Validation: January-June 2012.
+- Test: July-December 2012.
 - Predictors: rental counts 1, 24, and 168 hours earlier,
   hour-of-week category, and month.
 - Negative regression forecasts are clipped to zero.
